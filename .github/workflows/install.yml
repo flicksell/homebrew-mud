@@ -55,8 +55,9 @@ jobs:
           brew test flicksell/mud/mud
           brew style flicksell/mud/mud
           brew audit --strict --online flicksell/mud/mud
-      - name: Uninstall
+      - name: Upgrade and uninstall
         run: |
+          brew upgrade mud # has nothing to do, but has to know the short name
           brew uninstall mud
           hash -r
           if command -v mud; then echo "mud is still there"; exit 1; fi

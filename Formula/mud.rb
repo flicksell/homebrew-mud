@@ -1,14 +1,11 @@
 class Mud < Formula
   desc "Build and package tool for C and C++ that runs CMake"
   homepage "https://github.com/flicksell/mudskipper"
-  version "0.1.0"
+  url "https://github.com/flicksell/mudskipper/releases/download/v0.1.0/mud-universal-apple-darwin.tar.gz"
+  sha256 "c94ab2a50f13ab91f34977f0d94aeb7e02d86dad34bc0bd454309f1dece44186"
   license "MIT"
 
-  on_macos do
-    url "https://github.com/flicksell/mudskipper/releases/download/v0.1.0/mud-universal-apple-darwin.tar.gz"
-    sha256 "c94ab2a50f13ab91f34977f0d94aeb7e02d86dad34bc0bd454309f1dece44186"
-  end
-
+  # The archive above is that of macOS, for Apple Silicon and Intel.
   on_linux do
     on_intel do
       url "https://github.com/flicksell/mudskipper/releases/download/v0.1.0/mud-x86_64-unknown-linux-musl.tar.gz"

@@ -1,0 +1,62 @@
+name: Install
+
+# Does what the README tells a user to do, on machines that have no mud, and then what a new user
+# does first. It takes the formula from GitHub, not from a checkout.
+on:
+  workflow_dispatch:
+  workflow_call:
+  push:
+    branches: [main]
+    paths: ["Formula/**", ".github/workflows/install.yml"]
+  schedule:
+    - cron: "41 6 * * 1" # Mondays
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: Install on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-24.04, ubuntu-24.04-arm]
+    env:
+      HOMEBREW_NO_ANALYTICS: 1
+    steps:
+      # GitHub's Linux machines have Homebrew outside PATH, or not at all.
+      - name: Homebrew
+        run: |
+          brew=$(command -v brew || echo /home/linuxbrew/.linuxbrew/bin/brew)
+          if [ ! -x "$brew" ]; then
+            curl -fsSL -o "$RUNNER_TEMP/homebrew.sh" https://raw.githubusercontent.com/Homebrew/install/1df8e3f87f3a84ebc3ec2ebde1e17fcd44909b68/install.sh
+            NONINTERACTIVE=1 bash "$RUNNER_TEMP/homebrew.sh"
+          fi
+          "$brew" update
+          "$brew" --version
+          dirname "$brew" >> "$GITHUB_PATH"
+      - name: Install mud
+        run: |
+          if command -v mud; then echo "this machine already has a mud"; exit 1; fi
+          brew install flicksell/mud/mud
+      - name: First project
+        working-directory: ${{ runner.temp }}
+        run: |
+          [ "$(command -v mud)" = "$(brew --prefix)/bin/mud" ]
+          mud --version
+          mud new hello
+          cd hello
+          mud run | tee ../run.txt
+          grep -x "Hello from hello!" ../run.txt
+      - name: The formula's own test, and Homebrew's rules
+        run: |
+          brew test flicksell/mud/mud
+          brew style flicksell/mud/mud
+          brew audit --strict --online flicksell/mud/mud
+      - name: Uninstall
+        run: |
+          brew uninstall mud
+          hash -r
+          if command -v mud; then echo "mud is still there"; exit 1; fi

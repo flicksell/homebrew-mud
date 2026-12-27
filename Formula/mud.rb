@@ -1,22 +1,22 @@
 class Mud < Formula
   desc "Build and package tool for C and C++ that runs CMake"
   homepage "https://github.com/flicksell/mudskipper"
-  version "0.0.0"
+  version "0.1.0"
   license "MIT"
 
   on_macos do
-    url "https://github.com/flicksell/mudskipper/releases/download/v0.0.0/mud-universal-apple-darwin.tar.gz"
-    sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+    url "https://github.com/flicksell/mudskipper/releases/download/v0.1.0/mud-universal-apple-darwin.tar.gz"
+    sha256 "c94ab2a50f13ab91f34977f0d94aeb7e02d86dad34bc0bd454309f1dece44186"
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/flicksell/mudskipper/releases/download/v0.0.0/mud-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+      url "https://github.com/flicksell/mudskipper/releases/download/v0.1.0/mud-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "bc082a1acb84e7ce4d23f45a92ecb075aabffb3c63f62be0eabdc256e5d91813"
     end
     on_arm do
-      url "https://github.com/flicksell/mudskipper/releases/download/v0.0.0/mud-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+      url "https://github.com/flicksell/mudskipper/releases/download/v0.1.0/mud-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "f2b92eb40451485b2fb4674dc0a81c9c13a377f0439c6afe817defd65aaf00c0"
     end
   end
 

@@ -7,9 +7,10 @@ set -euo pipefail
 formula=Formula/mud.rb
 repository=flicksell/mudskipper
 
-release=$(gh api "repos/$repository/releases/latest")
-tag=$(jq -r .tag_name <<< "$release")
+# GitHub's own releases/latest leaves pre-releases out, so mud's repository names its newest release.
+tag=$(gh api -H "Accept: application/vnd.github.raw" "repos/$repository/contents/.github/release/newest.txt")
 [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "the newest release has the tag '$tag', which is no version"; exit 1; }
+release=$(gh api "repos/$repository/releases/tags/$tag")
 new=${tag#v}
 old=$(sed -n 's|^  url ".*/releases/download/v\([^/]*\)/.*|\1|p' "$formula")
 [ -n "$old" ] || { echo "no version found in $formula"; exit 1; }
